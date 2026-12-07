@@ -1,32 +1,35 @@
-package com.jm.lab7;
+package com.example.labsubmission;
 
-import ...
+import android.os.Bundle;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
-
-    // Widget Declaration
-    EditText e_name, e_contact;
-    Button b_design1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Add References
-        b_design1 = findViewById(R.id.b_design1);
-        e_name = findViewById(R.id.m_e_name);
-        e_contact = findViewById(R.id.m_e_contact);
+        ListView listView = findViewById(R.id.customListView);
 
-        // Using Listeners
+        List<CustomListItem> itemList = new ArrayList<>();
+        itemList.add(new CustomListItem("Android Studio", "Build & debug mobile apps", "IDE", android.R.drawable.ic_menu_manage));
+        itemList.add(new CustomListItem("Custom Adapter", "Bind data to custom row views", "UI", android.R.drawable.ic_menu_agenda));
+        itemList.add(new CustomListItem("Intents & Navigation", "Switch between screens smoothly", "Nav", android.R.drawable.ic_menu_send));
+        itemList.add(new CustomListItem("Material Design", "Consistent typography & spacing", "Style", android.R.drawable.ic_menu_gallery));
 
-        b_design1.setOnClickListener(v -> {
-            String name = e_name.getText().toString();
-            String contact = e_contact.getText().toString();
+        CustomListAdapter adapter = new CustomListAdapter(this, itemList);
+        listView.setAdapter(adapter);
 
-            Intent intent = new Intent packageContext: MainActivity.this, design1.class)
-            intent.putExtra name: "name", name);intent.putExtra name: "contact",contact);
-            startActivity(intent)
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            CustomListItem clicked = itemList.get(position);
+            Toast.makeText(MainActivity.this, "Selected: " + clicked.getTitle(), Toast.LENGTH_SHORT).show();
         });
     }
 }
