@@ -1,35 +1,39 @@
-package com.example.labsubmission;
+package com.example.checkbox_togglebutton;
 
+import android.app.Activity;
 import android.os.Bundle;
-import android.widget.ListView;
-import android.widget.Toast;
+import android.widget.CheckBox;
+import android.widget.TextView;
+import android.widget.ToggleButton;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import java.util.ArrayList;
-import java.util.List;
-
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
+    private TextView textView;
+    private CheckBox checkBox;
+    private ToggleButton toggleButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        ListView listView = findViewById(R.id.customListView);
+        textView = findViewById(R.id.textView);
+        checkBox = findViewById(R.id.checkBox);
+        toggleButton = findViewById(R.id.toggleButton);
 
-        List<CustomListItem> itemList = new ArrayList<>();
-        itemList.add(new CustomListItem("Android Studio", "Build & debug mobile apps", "IDE", android.R.drawable.ic_menu_manage));
-        itemList.add(new CustomListItem("Custom Adapter", "Bind data to custom row views", "UI", android.R.drawable.ic_menu_agenda));
-        itemList.add(new CustomListItem("Intents & Navigation", "Switch between screens smoothly", "Nav", android.R.drawable.ic_menu_send));
-        itemList.add(new CustomListItem("Material Design", "Consistent typography & spacing", "Style", android.R.drawable.ic_menu_gallery));
+        checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                textView.setTextSize(30);
+            } else {
+                textView.setTextSize(20);
+            }
+        });
 
-        CustomListAdapter adapter = new CustomListAdapter(this, itemList);
-        listView.setAdapter(adapter);
-
-        listView.setOnItemClickListener((parent, view, position, id) -> {
-            CustomListItem clicked = itemList.get(position);
-            Toast.makeText(MainActivity.this, "Selected: " + clicked.getTitle(), Toast.LENGTH_SHORT).show();
+        toggleButton.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked) {
+                textView.setTextSize(30);
+            } else {
+                textView.setTextSize(20);
+            }
         });
     }
 }
