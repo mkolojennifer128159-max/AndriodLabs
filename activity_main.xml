@@ -2,25 +2,29 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6F9"
+    android:gravity="center"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="24dp">
 
     <TextView
-        android:layout_width="match_parent"
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="10dp"
-        android:text="Custom ListView Demo"
-        android:textColor="#1A202C"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:text="Hello World!"
+        android:textSize="20sp" />
 
-    <ListView
-        android:id="@+id/customListView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="10dp"
-        android:scrollbars="none" />
+    <CheckBox
+        android:id="@+id/checkBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change Font Size"
+        android:textSize="20sp" />
+
+    <ToggleButton
+        android:id="@+id/toggleButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textOn="INCREASE FONT SIZE"
+        android:textOff="DECREASE FONT SIZE" />
 
 </LinearLayout>
